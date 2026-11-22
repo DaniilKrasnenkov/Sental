@@ -1,7 +1,6 @@
 package controller;
 
 import view.Builder;
-import view.MenuItem;
 import view.Navigator;
 
 import java.util.Scanner;
