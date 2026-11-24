@@ -20,6 +20,16 @@ public class Order {
         this.id = this.nextid;
     }
 
+    public Order(int id, OrderStatus status, Book book,LocalDate dateOfOrder,LocalDate dateOfCompletion,Customer customer,Request request) {
+        this.status = status;
+        this.book = book;
+        this.customer=customer;
+        this.id = id;
+        this.dateOfOrder = dateOfOrder;
+        this.dateOfCompletion = dateOfCompletion;
+        this.request = request;
+    }
+
 
     public OrderStatus getStatus() { return status; }
     public void setStatus(OrderStatus status) { this.status = status; }

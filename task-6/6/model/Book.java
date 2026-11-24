@@ -36,6 +36,18 @@ public class Book {
         this.status = status;
     }
 
+    public Book(int id,String name, String author, String description, int price,
+                LocalDate dateOfPublication, LocalDate dateOfReceipt, boolean status) {
+        this.id = id;
+        this.name = name;
+        this.author = author;
+        this.Description = description;
+        this.price = price;
+        this.dateOfPublication = dateOfPublication;
+        this.dateOfReceipt = dateOfReceipt;
+        this.status = status;
+    }
+
     public String getName() {
         return name;
     }

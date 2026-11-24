@@ -1,9 +1,11 @@
 package model;
 
+import java.io.IOException;
+
 public interface ReaderFrom {
-    void readInOrder(String filePath);
+    void readInOrder(String filePath) throws IOException;
 
-    void readInRequest(String filePath);
+    void readInRequest(String filePath) throws IOException;
 
-    void readInBook(String filePath);
+    void readInBook(String filePath) throws IOException;
 }

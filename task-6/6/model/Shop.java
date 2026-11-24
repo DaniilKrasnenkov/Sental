@@ -36,8 +36,11 @@ public class Shop {
 
     public Request leaveRequest(String name) {
         Book b = warehouse.searchBook(name);
-        if (b == null || b.isStatus()) {
-            return null;
+        if (b == null) {
+            throw new IllegalArgumentException("Книга " + name + " не найдена");
+        }
+        if (b.isStatus()) {
+            throw new IllegalStateException("Книга " + name + " уже есть в наличии");
         }
         for (Request r : requests) {
             if (r.getBook().getName().equalsIgnoreCase(name) && !r.isClosed()) {
@@ -92,7 +95,7 @@ public class Shop {
     public Order createOrder(String name, Customer customer) {
         Book b = warehouse.searchBook(name);
         if (b == null) {
-            return null;
+            throw new IllegalArgumentException("На складе нет такой книги" + name);
         }
 
         Order o = new Order(OrderStatus.NEW, b, customer);
@@ -123,10 +126,16 @@ public class Shop {
     }
 
     public void addBookInShop(Book b) {
+        if (b == null) {
+            throw new IllegalArgumentException("Книга не может быть null");
+        }
         Book existing = warehouse.searchBook(b.getName());
         if (existing == null) {
             warehouse.addBook(b);
         } else {
+            if (existing.isStatus()) {
+                throw new IllegalStateException("Книга " + b.getName() + " уже есть в наличии на складе");
+            }
             existing.setStatus(true);
             existing.setDateOfReceipt(LocalDate.now());
         }
@@ -148,6 +157,9 @@ public class Shop {
 
     private boolean inPeriod(LocalDate d, LocalDate from, LocalDate to) {
         if (d == null) return false;
+        if(from.isAfter(to)){
+            throw new IllegalArgumentException("Начальная дата не может быть позже конечной");
+        }
         return !d.isBefore(from) && !d.isAfter(to);
     }
 

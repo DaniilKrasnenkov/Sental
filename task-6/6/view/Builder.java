@@ -5,6 +5,7 @@ import model.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.IOException;
 
 public class Builder {
     private final ConsoleFactory consoleFactory;
@@ -12,11 +13,16 @@ public class Builder {
     private final WareHouse warehouse;
     private Menu rootMenu;
     private final Scanner scanner = new Scanner(System.in);
+    private final ReaderFrom reader;
+    private final WriterFrom writer;
 
-    public Builder(ConsoleFactory consoleFactory, Shop shop, WareHouse warehouse) {
+    public Builder(ConsoleFactory consoleFactory, Shop shop, WareHouse warehouse,
+                   ReaderFrom reader, WriterFrom writer) {
         this.consoleFactory = consoleFactory;
         this.shop = shop;
         this.warehouse = warehouse;
+        this.reader = reader;
+        this.writer = writer;
     }
 
     public Menu getRootMenu() {
@@ -41,59 +47,63 @@ public class Builder {
         IAction backToRequests = () -> navigator.navigate(requestMenu);
         IAction backToWarehouse = () -> navigator.navigate(warehouseMenu);
 
-        // === ГЛАВНОЕ МЕНЮ ===
         mainMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> navigator.navigate(orderMenu), "Заказы"));
         mainMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> navigator.navigate(requestMenu), "Запросы"));
         mainMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> navigator.navigate(warehouseMenu), "Склад"));
         mainMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> System.exit(0), "Выход"));
 
-        // === МЕНЮ: ЗАКАЗЫ ===
+
         orderMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> navigator.navigate(listOrderMenu), "Список заказов"));
         orderMenu.getMenuitems().add(consoleFactory.createMenuItem(this::createOrderView, "Создать заказ"));
         orderMenu.getMenuitems().add(consoleFactory.createMenuItem(this::cancelOrderView, "Отменить заказ"));
         orderMenu.getMenuitems().add(consoleFactory.createMenuItem(this::changeOrderStatusView, "Сменить статус заказа"));
         orderMenu.getMenuitems().add(consoleFactory.createMenuItem(this::orderDetailsView, "Детали заказа"));
         orderMenu.getMenuitems().add(consoleFactory.createMenuItem(this::periodStatsView, "Статистика за период"));
+        orderMenu.getMenuitems().add(consoleFactory.createMenuItem(this::exportOrdersView, "Экспорт заказов в CSV"));
+        orderMenu.getMenuitems().add(consoleFactory.createMenuItem(this::importOrdersView, "Импорт заказов из CSV"));
         orderMenu.getMenuitems().add(consoleFactory.createMenuItem(backToMain, "Назад"));
 
-        // Подменю: Список заказов
+
         listOrderMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printOrders(shop.sortedOrderStatus()), "По статусу"));
         listOrderMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printOrders(shop.sortedOrderData()), "По дате исполнения"));
         listOrderMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printOrders(shop.sortedOrderPrice()), "По цене"));
         listOrderMenu.getMenuitems().add(consoleFactory.createMenuItem(backToOrders, "Назад"));
 
-        // === МЕНЮ: ЗАПРОСЫ ===
+
         requestMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> navigator.navigate(listRequestMenu), "Список запросов"));
         requestMenu.getMenuitems().add(consoleFactory.createMenuItem(this::leaveRequestView, "Оставить запрос на книгу"));
+        requestMenu.getMenuitems().add(consoleFactory.createMenuItem(this::exportRequestsView, "Экспорт запросов в CSV"));
+        requestMenu.getMenuitems().add(consoleFactory.createMenuItem(this::importRequestsView, "Импорт запросов из CSV"));
         requestMenu.getMenuitems().add(consoleFactory.createMenuItem(backToMain, "Назад"));
 
-        // Подменю: Список запросов
+
         listRequestMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printRequests(shop.sortRequestsByCount()), "По количеству"));
         listRequestMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printRequests(shop.sortRequestsByAlphabet()), "По алфавиту"));
         listRequestMenu.getMenuitems().add(consoleFactory.createMenuItem(backToRequests, "Назад"));
 
-        // === МЕНЮ: СКЛАД ===
+
         warehouseMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> navigator.navigate(listBookMenu), "Список книг"));
         warehouseMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> navigator.navigate(oldBookMenu), "Залежавшиеся книги"));
         warehouseMenu.getMenuitems().add(consoleFactory.createMenuItem(this::addBookView, "Добавить книгу"));
         warehouseMenu.getMenuitems().add(consoleFactory.createMenuItem(this::writeOffBookView, "Списать книгу"));
         warehouseMenu.getMenuitems().add(consoleFactory.createMenuItem(this::findBookView, "Найти книгу и посмотреть всё о ней"));
+        warehouseMenu.getMenuitems().add(consoleFactory.createMenuItem(this::exportBooksView, "Экспорт книг в CSV"));
+        warehouseMenu.getMenuitems().add(consoleFactory.createMenuItem(this::importBooksView, "Импорт книг из CSV"));
         warehouseMenu.getMenuitems().add(consoleFactory.createMenuItem(backToMain, "Назад"));
 
-        // Подменю: Список книг
+
         listBookMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printBooks(warehouse.sortedName()), "По алфавиту"));
         listBookMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printBooks(warehouse.sortedData()), "По дате издания"));
         listBookMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printBooks(warehouse.sortedPrice()), "По цене"));
         listBookMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printBooks(warehouse.sortedStatus()), "По наличию"));
         listBookMenu.getMenuitems().add(consoleFactory.createMenuItem(backToWarehouse, "Назад"));
 
-        // Подменю: Залежавшиеся книги
+
         oldBookMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printBooks(warehouse.oldBookByData()), "По дате поступления"));
         oldBookMenu.getMenuitems().add(consoleFactory.createMenuItem(() -> printBooks(warehouse.oldBookByPrice()), "По цене"));
         oldBookMenu.getMenuitems().add(consoleFactory.createMenuItem(backToWarehouse, "Назад"));
     }
 
-    // ================= МЕТОДЫ ОТОБРАЖЕНИЯ (VIEW) =================
 
     private void printOrders(ArrayList<Order> list) {
         if (list.isEmpty()) {
@@ -302,6 +312,65 @@ public class Builder {
             System.out.println("Дата издания: " + b.getDateOfPublication());
             System.out.println("Дата поступления: " + b.getDateOfReceipt());
             System.out.println("Статус: " + (b.isStatus() ? "В наличии" : "Отсутствует"));
+        }
+    }
+
+    private String askFilePath() {
+        System.out.print("Введите путь к файлу: ");
+        return scanner.nextLine().trim();
+    }
+
+    private void exportBooksView() {
+        try {
+            writer.writeInBook(askFilePath());
+            System.out.println("Книги успешно экспортированы.");
+        } catch (IOException e) {
+            System.out.println("Ошибка записи файла: " + e.getMessage());
+        }
+    }
+
+    private void importBooksView() {
+        try {
+            reader.readInBook(askFilePath());
+            System.out.println("Книги успешно импортированы.");
+        } catch (IOException e) {
+            System.out.println("Ошибка чтения файла: " + e.getMessage());
+        }
+    }
+
+    private void exportOrdersView() {
+        try {
+        writer.writeInOrder(askFilePath());
+        System.out.println("Заказы успешно экспортированы.");
+        } catch (IOException e) {
+            System.out.println("Ошибка записи файла: " + e.getMessage());
+        }
+    }
+
+    private void importOrdersView() {
+        try {
+            reader.readInOrder(askFilePath());
+            System.out.println("Заказы успешно импортированы.");
+        } catch (IOException e) {
+            System.out.println("Ошибка чтения файла: " + e.getMessage());
+        }
+    }
+
+    private void exportRequestsView() {
+            try {
+        writer.writeInRequest(askFilePath());
+        System.out.println("Запросы успешно экспортированы.");
+    } catch (IOException e) {
+        System.out.println("Ошибка записи файла: " + e.getMessage());
+    }
+    }
+
+    private void importRequestsView() {
+        try {
+            reader.readInRequest(askFilePath());
+            System.out.println("Запросы успешно импортированы.");
+        } catch (IOException e) {
+            System.out.println("Ошибка чтения файла: " + e.getMessage());
         }
     }
 }

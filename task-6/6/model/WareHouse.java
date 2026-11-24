@@ -19,21 +19,31 @@ public class WareHouse {
     }
 
     public void addBook(Book a) {
+        if (a==null){
+            throw new IllegalArgumentException("Неправильно введена книга");
+        }
         books.add(a);
         a.setStatus(true);
         a.setDateOfReceipt(LocalDate.now());
     }
 
     public boolean writeOffBook(String name) {
+        if (name == null || name.isBlank()){
+            throw new IllegalArgumentException("Неправильно введено название");
+        }
         Book b = searchBook(name);
         if (b != null && b.isStatus()) {
             b.setStatus(false);
             return true;
         }
+
         return false;
     }
 
     public void writeOffBook(Book a) {
+        if (a==null){
+            throw new IllegalArgumentException("Неправильно введена книга");
+        }
         for (Book b : books) {
             if (b == a) {
                 a.setStatus(false);
