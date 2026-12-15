@@ -45,7 +45,7 @@ public class RequestActions {
 
         try {
             writer.writeInRequest(path);
-            printer.message("Запросы экспортированы.");
+            printer.message("Запросы экспортированы");
         } catch (IOException e) {
             throw new IllegalStateException(
                     "Не удалось записать файл запросов: " + e.getMessage(), e
@@ -58,7 +58,7 @@ public class RequestActions {
 
         try {
             reader.readInRequest(path);
-            printer.message("Запросы импортированы.");
+            printer.message("Запросы импортированы");
         } catch (IOException e) {
             throw new IllegalStateException(
                     "Не удалось прочитать файл запросов: " + e.getMessage(), e

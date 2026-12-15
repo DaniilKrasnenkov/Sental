@@ -44,10 +44,10 @@ public class OrderActions {
 
         if (order.hasRequest()) {
             printer.message(
-                    "Заказ создан. Книга отсутствует, поэтому оформлен запрос."
+                    "Заказ создан. Книга отсутствует, поэтому оформлен запрос"
             );
         } else {
-            printer.message("Заказ создан.");
+            printer.message("Заказ создан");
         }
     }
 
@@ -55,7 +55,7 @@ public class OrderActions {
         ArrayList<Order> orders = shop.getOrders();
 
         if (orders.isEmpty()) {
-            printer.message("Заказов пока нет.");
+            printer.message("Заказов пока нет");
             return null;
         }
 
@@ -63,7 +63,7 @@ public class OrderActions {
         int number = input.readInt("Номер заказа из списка: ");
 
         if (number < 1 || number > orders.size()) {
-            throw new IllegalArgumentException("Такого номера заказа нет.");
+            throw new IllegalArgumentException("Такого номера заказа нет");
         }
 
         return orders.get(number - 1);
@@ -78,11 +78,11 @@ public class OrderActions {
 
         if (!shop.cancelOrder(order)) {
             throw new IllegalStateException(
-                    "Отменить можно только новый заказ."
+                    "Отменить можно только новый заказ"
             );
         }
 
-        printer.message("Заказ отменён.");
+        printer.message("Заказ отменён");
     }
 
     public void changeOrderStatus() {
@@ -106,17 +106,17 @@ public class OrderActions {
                 status = OrderStatus.CANCELED;
                 break;
             default:
-                throw new IllegalArgumentException("Такого статуса нет.");
+                throw new IllegalArgumentException("Такого статуса нет");
         }
 
         if (!shop.changeStatus(order, status)) {
             throw new IllegalStateException(
                     "Статус изменить нельзя: заказ уже закрыт "
-                            + "либо книга или запрос ещё не готовы."
+                            + "либо книга или запрос ещё не готовы"
             );
         }
 
-        printer.message("Статус заказа изменён.");
+        printer.message("Статус заказа изменён");
     }
 
     public void showDetails() {
@@ -133,7 +133,7 @@ public class OrderActions {
 
         if (from.isAfter(to)) {
             throw new IllegalArgumentException(
-                    "Начальная дата не может быть позже конечной."
+                    "Начальная дата не может быть позже конечной"
             );
         }
 
@@ -142,7 +142,7 @@ public class OrderActions {
         );
 
         if (choice != 1 && choice != 2) {
-            throw new IllegalArgumentException("Такого варианта сортировки нет.");
+            throw new IllegalArgumentException("Такого варианта сортировки нет");
         }
 
         printer.message("Выполнено заказов: " + shop.countOrders(from, to));
@@ -160,7 +160,7 @@ public class OrderActions {
 
         try {
             writer.writeInCustomer(path);
-            printer.message("Покупатели экспортированы.");
+            printer.message("Покупатели экспортированы");
         } catch (IOException e) {
             throw new IllegalStateException(
                     "Не удалось записать файл покупателей: " + e.getMessage(), e
@@ -173,7 +173,7 @@ public class OrderActions {
 
         try {
             reader.readInCustomer(path);
-            printer.message("Покупатели импортированы.");
+            printer.message("Покупатели импортированы");
         } catch (IOException e) {
             throw new IllegalStateException(
                     "Не удалось прочитать файл покупателей: " + e.getMessage(), e
@@ -186,7 +186,7 @@ public class OrderActions {
 
         try {
             writer.writeInOrder(path);
-            printer.message("Заказы экспортированы.");
+            printer.message("Заказы экспортированы");
         } catch (IOException e) {
             throw new IllegalStateException(
                     "Не удалось записать файл заказов: " + e.getMessage(), e
@@ -199,7 +199,7 @@ public class OrderActions {
 
         try {
             reader.readInOrder(path);
-            printer.message("Заказы импортированы.");
+            printer.message("Заказы импортированы");
         } catch (IOException e) {
             throw new IllegalStateException(
                     "Не удалось прочитать файл заказов: " + e.getMessage(), e

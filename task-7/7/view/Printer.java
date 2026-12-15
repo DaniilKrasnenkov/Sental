@@ -14,7 +14,7 @@ public class Printer {
 
     public void printBooks(List<Book> books) {
         if (books.isEmpty()) {
-            System.out.println("Книги не найдены.");
+            System.out.println("Книги не найдены");
             return;
         }
 
@@ -27,7 +27,7 @@ public class Printer {
 
     public void printOrders(List<Order> orders) {
         if (orders.isEmpty()) {
-            System.out.println("Список заказов пуст.");
+            System.out.println("Список заказов пуст");
             return;
         }
 
@@ -42,7 +42,7 @@ public class Printer {
 
     public void printRequests(List<Request> requests) {
         if (requests.isEmpty()) {
-            System.out.println("Список запросов пуст.");
+            System.out.println("Список запросов пуст");
             return;
         }
 

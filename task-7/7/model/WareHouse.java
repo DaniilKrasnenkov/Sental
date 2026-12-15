@@ -1,11 +1,15 @@
 package model;
 
+import java.io.Serializable;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class WareHouse {
+public class WareHouse implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private ArrayList<Book> books;
-    private int staleMonths = 6;
+    private transient int staleMonths = 6;
 
     public void setStaleMonths(int staleMonths) {
         this.staleMonths = staleMonths;

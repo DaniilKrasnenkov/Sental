@@ -12,7 +12,7 @@ public class ConsoleInput {
         System.out.print(message);
 
         if (!scanner.hasNextLine()) {
-            throw new IllegalStateException("Ввод завершён.");
+            throw new IllegalStateException("Ввод завершён");
         }
 
         return scanner.nextLine().trim();
@@ -22,7 +22,7 @@ public class ConsoleInput {
         String value = readLine(message);
 
         if (value.isBlank()) {
-            throw new IllegalArgumentException("Значение не должно быть пустым.");
+            throw new IllegalArgumentException("Значение не должно быть пустым");
         }
 
         return value;

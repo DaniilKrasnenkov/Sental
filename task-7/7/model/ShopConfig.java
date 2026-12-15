@@ -20,7 +20,7 @@ public record ShopConfig(int staleMonths, boolean autoCloseRequestsOnRestock) {
             throw new IllegalArgumentException("books.stale.months должно быть целым числом.", e);
         }
         if (months <= 0) {
-            throw new IllegalArgumentException("books.stale.months должно быть больше нуля.");
+            throw new IllegalArgumentException("books.stale.months должно быть больше нуля");
         }
 
         String autoClose = properties.getProperty("requests.autoCloseOnRestock", "true").trim();

@@ -18,7 +18,7 @@ public class MenuController {
             navigator.printMenu();
 
             if (!input.hasNextLine()) {
-                System.out.println("\nВвод завершён.");
+                System.out.println("\nВвод завершён");
                 return;
             }
 
@@ -26,14 +26,14 @@ public class MenuController {
                 int choice = input.readInt("");
 
                 if (choice == 0) {
-                    System.out.println("Программа завершена.");
+                    System.out.println("Программа завершена");
                     return;
                 }
 
                 int size = navigator.getCurrentMenu().getMenuitems().size();
 
                 if (choice < 1 || choice > size) {
-                    System.out.println("Такого пункта меню нет.");
+                    System.out.println("Такого пункта меню нет");
                     continue;
                 }
 

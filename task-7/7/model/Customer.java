@@ -1,6 +1,12 @@
 package model;
 
-public class Customer {
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.Serializable;
+
+public class Customer implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private static int nextid=1;
     private final int id;
     private String fullname;
@@ -46,4 +52,10 @@ public class Customer {
     public String getAddress() {
         return address;
     }
+
+    private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
+        input.defaultReadObject();
+        nextid = Math.max(nextid, id + 1);
+    }
+
 }

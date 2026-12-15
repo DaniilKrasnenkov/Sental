@@ -13,7 +13,7 @@ public class Menu {
 
     public Menu(String name) {
         this.name = name;
-        this.menuitems = new ArrayList<>(); // Список создается пустым
+        this.menuitems = new ArrayList<>();
     }
 
     public ArrayList<MenuItem> getMenuitems() {

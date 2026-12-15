@@ -1,9 +1,13 @@
 package model;
 
+import java.io.Serializable;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class Shop {
+public class Shop implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private final ArrayList<Customer> customers = new ArrayList<>();
 
     public ArrayList<Customer> getCustomers() {
@@ -13,7 +17,7 @@ public class Shop {
     private ArrayList<Order> orders;
     private WareHouse warehouse;
     private ArrayList<Request> requests;
-    private boolean autoCloseRequestsOnRestock = true;
+    private transient boolean autoCloseRequestsOnRestock = true;
 
     public void setAutoCloseRequestsOnRestock(boolean enabled) {
         autoCloseRequestsOnRestock = enabled;

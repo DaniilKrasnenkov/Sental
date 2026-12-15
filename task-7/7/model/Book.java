@@ -1,8 +1,14 @@
 package model;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.Serializable;
+
 import java.time.LocalDate;
 
-public class Book {
+public class Book implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private static int nextid=1;
     private final int id;
     private String name;
@@ -112,4 +118,10 @@ public class Book {
     public int getid() {
         return this.id;
     }
+
+    private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
+        input.defaultReadObject();
+        nextid = Math.max(nextid, id + 1);
+    }
+
 }

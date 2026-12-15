@@ -52,7 +52,7 @@ public class CSVReader implements ReaderFrom {
     }
 
     private IOException rowError(int number, RuntimeException error) {
-        return new IOException("Строка " + number + ". " + error.getMessage(), error);
+        return new IOException("Строка " + number + ": " + error.getMessage(), error);
     }
 
     private String[] parse(String line, BufferedReader reader) throws IOException {
@@ -116,7 +116,6 @@ public class CSVReader implements ReaderFrom {
 
     public void readInBook(String filePath) throws IOException {
         ArrayList<CsvRow> rows = readRows(filePath, 8);
-        // Сначала проверяем все записи. До второго прохода магазин не меняется.
         for (CsvRow row : rows) {
             try {
                 importBook(row.fields(), false);
@@ -156,7 +155,6 @@ public class CSVReader implements ReaderFrom {
 
     public void readInCustomer(String filePath) throws IOException {
         ArrayList<CsvRow> rows = readRows(filePath, 4);
-        // Сначала проверяем все записи. До второго прохода магазин не меняется.
         for (CsvRow row : rows) {
             try {
                 importCustomer(row.fields(), false);
@@ -185,7 +183,6 @@ public class CSVReader implements ReaderFrom {
 
     public void readInRequest(String filePath) throws IOException {
         ArrayList<CsvRow> rows = readRows(filePath, 5);
-        // Сначала проверяем все записи. До второго прохода магазин не меняется.
         for (CsvRow row : rows) {
             try {
                 importRequest(row.fields(), false);
@@ -237,7 +234,6 @@ public class CSVReader implements ReaderFrom {
 
     public void readInOrder(String filePath) throws IOException {
         ArrayList<CsvRow> rows = readRows(filePath, 7);
-        // Сначала проверяем все записи. До второго прохода магазин не меняется.
         for (CsvRow row : rows) {
             try {
                 importOrder(row.fields(), false);

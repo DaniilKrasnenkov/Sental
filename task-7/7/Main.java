@@ -1,10 +1,10 @@
 import controller.MenuController;
 import model.CSVReader;
 import model.CSVWriter;
-import model.Datainitializer;
 import model.ReaderFrom;
 import model.Shop;
 import model.ShopConfig;
+import model.ShopStorage;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -28,11 +28,19 @@ public class Main {
         try {
             config = ShopConfig.load(configPath);
         } catch (IOException | IllegalArgumentException e) {
-            System.out.println("Ошибка настроек " + configPath.toAbsolutePath() + ". " + e.getMessage());
+            System.out.println("Ошибка настроек " + configPath.toAbsolutePath() + ": " + e.getMessage());
             return;
         }
 
-        Shop shop = Datainitializer.initShop();
+        Path statePath = configPath.resolveSibling("shop-state.ser");
+        Shop shop;
+        try {
+            shop = ShopStorage.load(statePath);
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Магазин не загружен: " + statePath.toAbsolutePath()
+                    + ": " + e);
+            return;
+        }
         shop.setAutoCloseRequestsOnRestock(config.autoCloseRequestsOnRestock());
         shop.getWarehouse().setStaleMonths(config.staleMonths());
         WareHouse warehouse = shop.getWarehouse();
@@ -68,5 +76,12 @@ public class Main {
         MenuController controller = new MenuController(navigator, input);
 
         controller.start();
+
+        try {
+            ShopStorage.save(statePath, shop);
+            System.out.println("Магазин сохранен");
+        } catch (IOException e) {
+            System.out.println("Магазин не сохранен: " + e.getMessage());
+        }
     }
 }
