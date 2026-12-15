@@ -28,3 +28,6 @@ out/
 *.iml
 !task-7/task-7.iml
 /task-7/shop-state.ser
+!task-8/task-8.iml
+!task-8/config/task-8-config.iml
+/task-8/shop-state.ser
