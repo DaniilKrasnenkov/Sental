@@ -1,43 +1,64 @@
 package model;
 
-import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.io.Writer;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.BufferedWriter;
+import java.util.StringJoiner;
 
-public class CSVWriter implements WriterFrom{
-    Shop shop;
-    WareHouse wareHouse;
+public class CSVWriter implements WriterFrom {
+    private final Shop shop;
+    private final WareHouse warehouse;
 
-    public CSVWriter(Shop shop, WareHouse wareHouse) {
+    public CSVWriter(Shop shop, WareHouse warehouse) {
         this.shop = shop;
-        this.wareHouse = wareHouse;
+        this.warehouse = warehouse;
     }
 
-    public void writeInRequest(String s) throws IOException{
-        File file1 = new File(s);
-        try (Writer writer = new FileWriter(file1, false)){
-            for (Request r : shop.getRequests()){
-                writer.write(r.getId() + ";" + r.getBook().getid() + ";" + r.getDate() + ";" + r.isClosed() + ";" + r.getCount() + "\n");
+    private void writeRow(BufferedWriter writer, Object... fields) throws IOException {
+        StringJoiner row = new StringJoiner(";");
+        for (Object field : fields) {
+            String value = field == null ? "" : field.toString();
+            if (value.contains(";") || value.contains("\"") || value.contains("\n") || value.contains("\r")) {
+                value = "\"" + value.replace("\"", "\"\"") + "\"";
+            }
+            row.add(value);
+        }
+        writer.write(row.toString());
+        writer.newLine();
+    }
+
+    public void writeInBook(String filePath) throws IOException {
+        try (BufferedWriter writer = Files.newBufferedWriter(Path.of(filePath))) {
+            for (Book b : warehouse.getBooks()) {
+                writeRow(writer, b.getid(), b.getName(), b.getAuthor(), b.getDescription(),
+                        b.getPrice(), b.getDateOfPublication(), b.getDateOfReceipt(), b.isStatus());
             }
         }
     }
 
-    public void writeInOrder(String s) throws IOException{
-        File file1 = new File(s);
-        try (Writer writer = new FileWriter(file1, false)){
-            for (Order o : shop.getOrders()){
-                String requestId = (o.getRequest() != null) ? String.valueOf(o.getRequest().getId()) : "";
-                writer.write(o.getId() + ";" + o.getStatus() + ";" + o.getBook().getid() + ";" + o.getDateOfOrder() + ";" + o.getDateOfCompletion() + ";" + o.getCustomer().getFullname() + ";" + o.getCustomer().getPhone() + ";" + requestId + "\n");
+    public void writeInCustomer(String filePath) throws IOException {
+        try (BufferedWriter writer = Files.newBufferedWriter(Path.of(filePath))) {
+            for (Customer c : shop.getCustomers()) {
+                writeRow(writer, c.getId(), c.getFullname(), c.getAddress(), c.getPhone());
             }
         }
     }
 
-    public void writeInBook(String s) throws IOException{
-        File file1 = new File(s);
-        try (Writer writer = new FileWriter(file1, false)){
-            for (Book b:wareHouse.getBooks()){
-                writer.write(b.getid() + ";" + b.getName() + ";" + b.getAuthor() + ";" + b.getDateOfPublication() + ";" + b.getDateOfReceipt() + ";" + b.getPrice() + "\n");
+    public void writeInRequest(String filePath) throws IOException {
+        try (BufferedWriter writer = Files.newBufferedWriter(Path.of(filePath))) {
+            for (Request r : shop.getRequests()) {
+                writeRow(writer, r.getId(), r.getBook().getid(), r.getDate(), r.isClosed(), r.getCount());
+            }
+        }
+    }
+
+    public void writeInOrder(String filePath) throws IOException {
+        try (BufferedWriter writer = Files.newBufferedWriter(Path.of(filePath))) {
+            for (Order o : shop.getOrders()) {
+                writeRow(writer, o.getId(), o.getStatus(), o.getBook().getid(), o.getDateOfOrder(),
+                        o.getDateOfCompletion(), o.getCustomer().getId(),
+                        o.hasRequest() ? o.getRequest().getId() : null);
             }
         }
     }

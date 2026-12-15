@@ -4,12 +4,21 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Shop {
+    private final ArrayList<Customer> customers = new ArrayList<>();
+
+    public ArrayList<Customer> getCustomers() {
+        return customers;
+    }
+
     private ArrayList<Order> orders;
     private WareHouse warehouse;
     private ArrayList<Request> requests;
 
     public Shop(ArrayList<Order> orders, WareHouse warehouse) {
         this.orders = orders;
+        for (Order order : orders) {
+            if (!customers.contains(order.getCustomer())) customers.add(order.getCustomer());
+        }
         this.warehouse = warehouse;
         this.requests = new ArrayList<>();
     }
@@ -98,6 +107,7 @@ public class Shop {
             throw new IllegalArgumentException("На складе нет такой книги" + name);
         }
 
+        if (!customers.contains(customer)) customers.add(customer);
         Order o = new Order(OrderStatus.NEW, b, customer);
         o.setDateOfOrder(LocalDate.now());
 
@@ -166,7 +176,7 @@ public class Shop {
     public int fullPrice(LocalDate date1, LocalDate date2) {
         int sum = 0;
         for (Order order : orders) {
-            if (order.getStatus() == OrderStatus.COMPLETED && inPeriod(order.getDateOfOrder(), date1, date2)) {
+            if (order.getStatus() == OrderStatus.COMPLETED && inPeriod(order.getDateOfCompletion(), date1, date2)) {
                 sum += order.getBook().getPrice();
             }
         }
@@ -176,7 +186,7 @@ public class Shop {
     public int countOrders(LocalDate date1, LocalDate date2) {
         int count = 0;
         for (Order order : orders) {
-            if (order.getStatus() == OrderStatus.COMPLETED && inPeriod(order.getDateOfOrder(), date1, date2)) {
+            if (order.getStatus() == OrderStatus.COMPLETED && inPeriod(order.getDateOfCompletion(), date1, date2)) {
                 count++;
             }
         }
@@ -187,7 +197,7 @@ public class Shop {
         ArrayList<Order> result = new ArrayList<>();
         for (Order order : orders) {
             if (order.getStatus() == OrderStatus.COMPLETED
-                    && inPeriod(order.getDateOfOrder(), date1, date2)) {
+                    && inPeriod(order.getDateOfCompletion(), date1, date2)) {
                 result.add(order);
             }
         }
@@ -199,7 +209,7 @@ public class Shop {
         ArrayList<Order> result = new ArrayList<>();
         for (Order order : orders) {
             if (order.getStatus() == OrderStatus.COMPLETED
-                    && inPeriod(order.getDateOfOrder(), date1, date2)) {
+                    && inPeriod(order.getDateOfCompletion(), date1, date2)) {
                 result.add(order);
             }
         }

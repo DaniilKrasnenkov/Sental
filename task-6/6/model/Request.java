@@ -14,7 +14,7 @@ public class Request {
         this.book = book;
         this.date = LocalDate.now();
         this.count=1;
-        this.id = this.nextid;
+        this.id = nextid++;
     }
 
     public Request(int id, Book book, LocalDate date, boolean closed, int count) {
@@ -23,6 +23,7 @@ public class Request {
         this.count = count;
         this.closed = closed;
         this.id = id;
+        nextid = Math.max(nextid, id + 1);
     }
 
     public Book getBook() { return book; }
@@ -33,9 +34,11 @@ public class Request {
     public int getCount() {
         return count;
     }
+
     public void setCount(int count) {
         this.count = count;
     }
+
     public void inc(){
         count++;
     }
@@ -48,9 +51,6 @@ public class Request {
         this.date = date;
     }
 
-    public void setId(int id) {
-        this.id = id;
-    }
 
     public void setClosed(boolean closed) {
         this.closed = closed;

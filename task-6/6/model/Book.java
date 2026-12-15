@@ -20,13 +20,13 @@ public class Book {
     public Book(String name, boolean status){
         this.name=name;
         this.status=status;
-        this.id=this.nextid;
+        this.id = nextid++;
 
     }
 
     public Book(String name, String author, String description, int price,
                 LocalDate dateOfPublication, LocalDate dateOfReceipt, boolean status) {
-        this.id = this.nextid;
+        this.id = nextid++;
         this.name = name;
         this.author = author;
         this.Description = description;
@@ -39,6 +39,7 @@ public class Book {
     public Book(int id,String name, String author, String description, int price,
                 LocalDate dateOfPublication, LocalDate dateOfReceipt, boolean status) {
         this.id = id;
+        nextid = Math.max(nextid, id + 1);
         this.name = name;
         this.author = author;
         this.Description = description;

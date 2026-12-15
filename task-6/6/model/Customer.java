@@ -8,16 +8,27 @@ public class Customer {
     private String phone;
 
     public Customer(String fullname, String address) {
-        this.fullname = fullname;
-        this.address = address;
-        this.id = this.nextid;
+        this(fullname, address, "");
     }
 
     public Customer(String fullname, String address, String phone) {
+        this(nextid, fullname, address, phone);
+    }
+
+    public Customer(int id, String fullname, String address, String phone) {
+        this.id = id;
+        nextid = Math.max(nextid, id + 1);
+        update(fullname, address, phone);
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void update(String fullname, String address, String phone) {
         this.fullname = fullname;
         this.address = address;
-        this.phone=phone;
-        this.id = this.nextid;
+        this.phone = phone;
     }
 
     public String getPhone() {

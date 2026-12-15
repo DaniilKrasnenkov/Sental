@@ -17,7 +17,7 @@ public class Order {
         this.status = a;
         this.book = book;
         this.customer=customer;
-        this.id = this.nextid;
+        this.id = nextid++;
     }
 
     public Order(int id, OrderStatus status, Book book,LocalDate dateOfOrder,LocalDate dateOfCompletion,Customer customer,Request request) {
@@ -25,6 +25,7 @@ public class Order {
         this.book = book;
         this.customer=customer;
         this.id = id;
+        nextid = Math.max(nextid, id + 1);
         this.dateOfOrder = dateOfOrder;
         this.dateOfCompletion = dateOfCompletion;
         this.request = request;
