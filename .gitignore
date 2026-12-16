@@ -26,3 +26,5 @@ replay_pid*
 .idea/
 out/
 *.iml
+!task-7/task-7.iml
+/task-7/shop-state.ser
