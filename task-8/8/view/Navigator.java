@@ -2,27 +2,6 @@ package view;
 
 public class Navigator {
     private Menu currentMenu;
-    private boolean closed;
-
-    private Navigator(Menu currentMenu) {
-        this.currentMenu = currentMenu;
-        this.closed = true;
-    }
-
-    private static Navigator instance;
-
-    public static Navigator getNavigator(Menu menu) {
-        if (instance == null) {
-            instance = new Navigator(menu);
-        }
-        return instance;
-    }
-
-    public void run() {
-        closed = false;
-        printMenu();
-    }
-
     public void printMenu() {
         System.out.println("\n " + this.currentMenu.getName() + "  ");
         int i = 1;

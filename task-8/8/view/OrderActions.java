@@ -1,5 +1,7 @@
 package view;
 
+import di.Inject;
+
 import model.Customer;
 import model.Order;
 import model.OrderStatus;
@@ -13,25 +15,16 @@ import java.util.ArrayList;
 
 public class OrderActions {
 
-    private final Shop shop;
-    private final ConsoleInput input;
-    private final Printer printer;
-    private final ReaderFrom reader;
-    private final WriterFrom writer;
-
-    public OrderActions(
-            Shop shop,
-            ConsoleInput input,
-            Printer printer,
-            ReaderFrom reader,
-            WriterFrom writer
-    ) {
-        this.shop = shop;
-        this.input = input;
-        this.printer = printer;
-        this.reader = reader;
-        this.writer = writer;
-    }
+    @Inject
+    private Shop shop;
+    @Inject
+    private ConsoleInput input;
+    @Inject
+    private Printer printer;
+    @Inject
+    private ReaderFrom reader;
+    @Inject
+    private WriterFrom writer;
 
     public void createOrder() {
         String bookName = input.readRequiredLine("Название книги: ");

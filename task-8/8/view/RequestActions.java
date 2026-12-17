@@ -1,5 +1,7 @@
 package view;
 
+import di.Inject;
+
 import model.ReaderFrom;
 import model.Request;
 import model.Shop;
@@ -9,25 +11,16 @@ import java.io.IOException;
 
 public class RequestActions {
 
-    private final Printer printer;
-    private final Shop shop;
-    private final ConsoleInput input;
-    private final ReaderFrom reader;
-    private final WriterFrom writer;
-
-    public RequestActions(
-            Shop shop,
-            ConsoleInput input,
-            Printer printer,
-            ReaderFrom reader,
-            WriterFrom writer
-    ) {
-        this.shop = shop;
-        this.printer = printer;
-        this.input = input;
-        this.reader = reader;
-        this.writer = writer;
-    }
+    @Inject
+    private Printer printer;
+    @Inject
+    private Shop shop;
+    @Inject
+    private ConsoleInput input;
+    @Inject
+    private ReaderFrom reader;
+    @Inject
+    private WriterFrom writer;
 
     public void leaveRequest() {
         String name = input.readRequiredLine("Название книги: ");

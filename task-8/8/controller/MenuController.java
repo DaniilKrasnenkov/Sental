@@ -1,17 +1,16 @@
 package controller;
 
+import di.Inject;
+
 import view.ConsoleInput;
 import view.Navigator;
 
 public class MenuController {
 
-    private final Navigator navigator;
-    private final ConsoleInput input;
-
-    public MenuController(Navigator navigator, ConsoleInput input) {
-        this.navigator = navigator;
-        this.input = input;
-    }
+    @Inject
+    private Navigator navigator;
+    @Inject
+    private ConsoleInput input;
 
     public void start() {
         while (true) {

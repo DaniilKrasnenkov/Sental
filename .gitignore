@@ -31,3 +31,4 @@ out/
 !task-8/task-8.iml
 !task-8/config/task-8-config.iml
 /task-8/shop-state.ser
+!task-8/di/task-8-di.iml

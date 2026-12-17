@@ -8,5 +8,6 @@
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module" module-name="task-8-config" />
+    <orderEntry type="module" module-name="task-8-di" />
   </component>
 </module>

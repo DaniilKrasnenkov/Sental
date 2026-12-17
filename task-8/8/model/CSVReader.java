@@ -1,5 +1,7 @@
 package model;
 
+import di.Inject;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -9,13 +11,10 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
 public class CSVReader implements ReaderFrom {
-    private final Shop shop;
-    private final WareHouse warehouse;
-
-    public CSVReader(Shop shop, WareHouse warehouse) {
-        this.shop = shop;
-        this.warehouse = warehouse;
-    }
+    @Inject
+    private Shop shop;
+    @Inject
+    private WareHouse warehouse;
 
     private record CsvRow(int lineNumber, String[] fields) {}
 

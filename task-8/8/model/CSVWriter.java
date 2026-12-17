@@ -1,5 +1,7 @@
 package model;
 
+import di.Inject;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -7,13 +9,10 @@ import java.io.BufferedWriter;
 import java.util.StringJoiner;
 
 public class CSVWriter implements WriterFrom {
-    private final Shop shop;
-    private final WareHouse warehouse;
-
-    public CSVWriter(Shop shop, WareHouse warehouse) {
-        this.shop = shop;
-        this.warehouse = warehouse;
-    }
+    @Inject
+    private Shop shop;
+    @Inject
+    private WareHouse warehouse;
 
     private void writeRow(BufferedWriter writer, Object... fields) throws IOException {
         StringJoiner row = new StringJoiner(";");

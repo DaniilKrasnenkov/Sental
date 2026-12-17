@@ -1,27 +1,24 @@
 package view;
 
+import di.Inject;
+
 
 public class Builder {
 
-    private final UIFactory factory;
+    @Inject
+    private UIFactory factory;
 
-    private final BookActions bookActions;
-    private final OrderActions orderActions;
-    private final RequestActions requestActions;
+    @Inject
+    private BookActions bookActions;
+    @Inject
+    private OrderActions orderActions;
+    @Inject
+    private RequestActions requestActions;
+
+    @Inject
+    private Navigator navigator;
 
     private Menu rootMenu;
-
-    public Builder(
-            UIFactory factory,
-            BookActions bookActions,
-            OrderActions orderActions,
-            RequestActions requestActions
-    ) {
-        this.factory = factory;
-        this.bookActions = bookActions;
-        this.orderActions = orderActions;
-        this.requestActions = requestActions;
-    }
 
     public Menu getRootMenu() {
         return rootMenu;
@@ -42,7 +39,7 @@ public class Builder {
         Menu oldBookMenu = factory.createMenu("Залежавшиеся книги");
 
         rootMenu = mainMenu;
-        Navigator navigator = Navigator.getNavigator(mainMenu);
+        navigator.navigate(mainMenu);
 
         addItem(mainMenu, "Заказы",
                 () -> navigator.navigate(orderMenu));

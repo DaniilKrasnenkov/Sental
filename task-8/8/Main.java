@@ -1,4 +1,5 @@
 import controller.MenuController;
+import di.Injector;
 import model.CSVReader;
 import model.CSVWriter;
 import model.ReaderFrom;
@@ -43,38 +44,23 @@ public class Main {
         }
         shop.setAutoCloseRequestsOnRestock(config.autoCloseRequestsOnRestock());
         shop.getWarehouse().setStaleMonths(config.staleMonths());
-        WareHouse warehouse = shop.getWarehouse();
+        Injector injector = new Injector();
+        injector.add(Shop.class, shop);
+        injector.add(WareHouse.class, shop.getWarehouse());
+        injector.add(ConsoleInput.class, new ConsoleInput());
+        injector.add(Printer.class, new Printer());
+        injector.add(ReaderFrom.class, injector.inject(new CSVReader()));
+        injector.add(WriterFrom.class, injector.inject(new CSVWriter()));
+        injector.add(UIFactory.class, new ConsoleFactory());
+        injector.add(Navigator.class, new Navigator());
 
-        ReaderFrom reader = new CSVReader(shop, warehouse);
-        WriterFrom writer = new CSVWriter(shop, warehouse);
+        injector.add(BookActions.class, injector.inject(new BookActions()));
+        injector.add(OrderActions.class, injector.inject(new OrderActions()));
+        injector.add(RequestActions.class, injector.inject(new RequestActions()));
 
-        ConsoleInput input = new ConsoleInput();
-        Printer printer = new Printer();
-
-        BookActions bookActions = new BookActions(
-                shop, warehouse, input, printer, reader, writer
-        );
-
-        OrderActions orderActions = new OrderActions(
-                shop, input, printer, reader, writer
-        );
-
-        RequestActions requestActions = new RequestActions(
-                shop, input, printer, reader, writer
-        );
-
-        UIFactory factory = new ConsoleFactory();
-
-        Builder builder = new Builder(
-                factory,
-                bookActions, orderActions, requestActions
-        );
-
+        Builder builder = injector.inject(new Builder());
         builder.build();
-
-        Navigator navigator = Navigator.getNavigator(builder.getRootMenu());
-        MenuController controller = new MenuController(navigator, input);
-
+        MenuController controller = injector.inject(new MenuController());
         controller.start();
 
         try {
