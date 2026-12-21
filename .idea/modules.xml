@@ -8,6 +8,9 @@
       <module fileurl="file://$PROJECT_DIR$/task-4/task-4.iml" filepath="$PROJECT_DIR$/task-4/task-4.iml" />
       <module fileurl="file://$PROJECT_DIR$/task-5/task-5.iml" filepath="$PROJECT_DIR$/task-5/task-5.iml" />
       <module fileurl="file://$PROJECT_DIR$/task-6/task-6.iml" filepath="$PROJECT_DIR$/task-6/task-6.iml" />
+      <module fileurl="file://$PROJECT_DIR$/task-8/task-8.iml" filepath="$PROJECT_DIR$/task-8/task-8.iml" />
+      <module fileurl="file://$PROJECT_DIR$/task-8/config/task-8-config.iml" filepath="$PROJECT_DIR$/task-8/config/task-8-config.iml" />
+      <module fileurl="file://$PROJECT_DIR$/task-8/di/task-8-di.iml" filepath="$PROJECT_DIR$/task-8/di/task-8-di.iml" />
     </modules>
   </component>
 </project>
